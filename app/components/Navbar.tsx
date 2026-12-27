@@ -144,7 +144,7 @@ export default function Navbar() {
                 </Link>
               ))}
             </div>
-            <div className={`mt-5 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-white/35 transition-all duration-500 ${isOpen ? "translate-y-0 opacity-100 delay-700" : "-translate-y-5 opacity-0"}`}><span>Rahul Sharma</span><span className="hidden sm:inline">Imphal, India · 24.8170° N</span></div>
+            <div className={`mt-5 flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-white/35 transition-all duration-500 ${isOpen ? "translate-y-0 opacity-100 delay-700" : "-translate-y-5 opacity-0"}`}><span>Rahul Sharma</span><span className="hidden sm:inline">Searching for location · --.----° N</span></div>
           </main>
         </div>
       </div>
