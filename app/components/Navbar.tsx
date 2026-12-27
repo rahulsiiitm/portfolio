@@ -35,7 +35,8 @@ export default function Navbar() {
     let frameId = 0;
 
     const checkBackground = () => {
-      const element = document.elementFromPoint(window.innerWidth / 2, 40);
+      // Look past the loading screen, or its red would decide the text colour until the first scroll.
+      const element = document.elementsFromPoint(window.innerWidth / 2, 40).find((el) => !el.closest(".site-loader")) ?? null;
       let current = element as HTMLElement | null;
       while (current && current !== document.body) {
         const bg = window.getComputedStyle(current).backgroundColor;
