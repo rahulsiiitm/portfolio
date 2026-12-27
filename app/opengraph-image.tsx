@@ -32,7 +32,7 @@ export default async function OGImage() {
             height: "700px",
             borderRadius: "50%",
             background:
-              "radial-gradient(circle, rgba(220,38,38,0.18) 0%, rgba(220,38,38,0) 70%)",
+              "radial-gradient(circle, rgba(214,46,55,0.18) 0%, rgba(214,46,55,0) 70%)",
             display: "flex",
           }}
         />
@@ -62,7 +62,7 @@ export default async function OGImage() {
           }}
         />
 
-        <div style={{ position: "absolute", top: 0, left: 80, width: 60, height: 3, backgroundColor: "#dc2626" }} />
+        <div style={{ position: "absolute", top: 0, left: 80, width: 60, height: 3, backgroundColor: "#d62e37" }} />
 
         {/* Corner brackets */}
         <div style={{ position: "absolute", top: 32, left: 40, display: "flex" }}>
@@ -93,8 +93,8 @@ export default async function OGImage() {
         {/* Top row: badge + mark */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", position: "relative", zIndex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <div style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#dc2626" }} />
-            <span style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase", color: "#dc2626" }}>
+            <div style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#d62e37" }} />
+            <span style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase", color: "#d62e37" }}>
               {`Portfolio — ${new Date().getFullYear()}`}
             </span>
           </div>
@@ -125,7 +125,7 @@ export default async function OGImage() {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <div style={{ width: 32, height: 2, backgroundColor: "#dc2626" }} />
+            <div style={{ width: 32, height: 2, backgroundColor: "#d62e37" }} />
             <span style={{ fontSize: "26px", fontWeight: 400, color: "rgba(255,255,255,0.6)", letterSpacing: "0.04em" }}>
               Full Stack &amp; AI Engineer
             </span>
@@ -159,7 +159,7 @@ export default async function OGImage() {
             <div
               style={{
                 padding: "11px 28px",
-                backgroundColor: "#dc2626",
+                backgroundColor: "#d62e37",
                 fontSize: "14px",
                 fontWeight: 700,
                 letterSpacing: "0.2em",

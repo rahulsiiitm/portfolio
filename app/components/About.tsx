@@ -128,7 +128,7 @@ export default function About() {
                     </div>
 
                     {/* Red Line */}
-                    <div className="red-line absolute top-0 right-[-1.5px] w-[3px] bg-racing-red z-20 shadow-[0_0_10px_rgba(255,0,0,0.4)]"></div>
+                    <div className="red-line absolute top-0 right-[-1.5px] w-[3px] bg-racing-red z-20 shadow-[0_0_10px_rgba(214,46,55,0.4)]"></div>
                 </div>
 
                 {/* RIGHT COLUMN: The Manifesto - MOBILE OPTIMIZED */}

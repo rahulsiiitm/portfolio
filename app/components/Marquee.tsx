@@ -145,13 +145,13 @@ export default function TelemetryMarquee() {
                     if (idx >= activeCount) {
                         led.className += "bg-zinc-800";
                     } else if (percent > 0.92) {
-                        led.className += "bg-red-600 animate-ping shadow-[0_0_8px_#ef4444]";
+                        led.className += "bg-red-600 animate-ping shadow-[0_0_8px_#d62e37]";
                     } else if (idx < 5) {
                         led.className += "bg-green-500 shadow-[0_0_5px_rgba(34,197,94,0.5)]";
                     } else if (idx < 8) {
                         led.className += "bg-yellow-500 shadow-[0_0_5px_rgba(234,179,8,0.5)]";
                     } else {
-                        led.className += "bg-red-500 shadow-[0_0_5px_rgba(239,68,68,0.5)]";
+                        led.className += "bg-red-500 shadow-[0_0_5px_rgba(214,46,55,0.5)]";
                     }
                 });
             }
@@ -202,7 +202,7 @@ export default function TelemetryMarquee() {
                         {/* Physics Dot */}
                         <div 
                             ref={gForceDotRef}
-                            className="absolute w-2 h-2 bg-red-600 rounded-full shadow-[0_0_8px_#ef4444]"
+                            className="absolute w-2 h-2 bg-red-600 rounded-full shadow-[0_0_8px_#d62e37]"
                         />
                     </div>
                     <div className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest">
