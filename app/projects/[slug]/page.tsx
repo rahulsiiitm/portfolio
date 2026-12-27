@@ -1,3 +1,4 @@
+import SnowCaps from "../../components/winter/SnowCaps";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -92,7 +93,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
 
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-ammonite lowercase tracking-wide mb-4 leading-[0.9] text-zinc-900">
               {project.title}
-            </h1>
+            <SnowCaps /></h1>
             <p className="text-sm md:text-base text-zinc-600 font-medium max-w-2xl leading-relaxed">
               {project.tagline}
             </p>
@@ -147,7 +148,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             </div>
 
             <div className="pt-4 border-t border-zinc-200 bg-white/50 backdrop-blur-sm p-6 rounded-md ring-1 ring-zinc-100">
-              <h3 className="text-xs font-mono font-bold tracking-widest uppercase text-zinc-400 mb-3">02 // Architecture Execution</h3>
+              <h3 className="text-xs font-mono font-bold tracking-widest uppercase text-zinc-400 mb-3">02 // Architecture Execution<SnowCaps /></h3>
               <p className="text-sm text-zinc-700 leading-relaxed">
                 {project.solution}
               </p>
@@ -158,14 +159,14 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           <div className="lg:col-span-5 flex flex-col gap-8">
 
             <div className="bg-white/50 backdrop-blur-sm p-6 rounded-md ring-1 ring-zinc-100">
-              <h3 className="text-xs font-mono font-bold tracking-widest uppercase text-red-600 mb-3">01 // The Problem Context</h3>
+              <h3 className="text-xs font-mono font-bold tracking-widest uppercase text-red-600 mb-3">01 // The Problem Context<SnowCaps /></h3>
               <p className="text-sm text-zinc-700 leading-relaxed">
                 {project.context}
               </p>
             </div>
 
             <div className="pt-6 border-t border-zinc-200">
-              <h3 className="text-[10px] font-mono font-bold tracking-widest uppercase text-zinc-400 mb-3">System Stack</h3>
+              <h3 className="text-[10px] font-mono font-bold tracking-widest uppercase text-zinc-400 mb-3">System Stack<SnowCaps /></h3>
               <div className="flex flex-wrap gap-2">
                 {project.stack.map((tech: string) => (
                   <span key={tech} className="px-2.5 py-1 bg-white ring-1 ring-zinc-200 text-[10px] font-mono font-bold uppercase tracking-widest text-zinc-700 rounded-sm shadow-sm">

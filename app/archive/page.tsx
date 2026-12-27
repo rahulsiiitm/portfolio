@@ -1,3 +1,4 @@
+import SnowCaps from "../components/winter/SnowCaps";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Cpu, Globe, Lock, Terminal } from "lucide-react";
 import projectsData from "../../data/projects.json";
@@ -34,7 +35,7 @@ export default function ArchivePage() {
             <div>
               <h1 className="text-7xl md:text-9xl font-ammonite lowercase leading-none tracking-tight text-zinc-900">
                 archive<span className="text-red-600">.</span>
-              </h1>
+              <SnowCaps /></h1>
               <p className="mt-4 text-[10px] font-mono uppercase tracking-[0.4em] text-zinc-400 font-black">
                 System Directory // Complete Project Log 2023—<CurrentYear />
               </p>
@@ -75,7 +76,7 @@ export default function ArchivePage() {
                                 {['SUTRA', 'VidChain', 'Vyoma', 'AgriHive'].includes(project.title) && (
                                   <span className="text-base md:text-lg not-italic" title="Flagship Project">🏎️</span>
                                 )}
-                            </h3>
+                            <SnowCaps /></h3>
                             {project.links === null && (
                                 <Lock size={12} className="text-zinc-300" />
                             )}

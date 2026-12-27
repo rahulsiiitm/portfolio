@@ -9,6 +9,7 @@ import SiteLoader from "./SiteLoader";
 import { SoundProvider } from "./SoundProvider";
 
 const ChatWidget = dynamic(() => import("./Chatbot/ChatWidget"), { ssr: false });
+const Snowfall = dynamic(() => import("./winter/Snowfall"), { ssr: false });
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -17,7 +18,10 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   const [showChat, setShowChat] = useState(false);
   // Only when the visit starts on the home page; this layout stays mounted, so later navigation never replays it.
   const [booting, setBooting] = useState(isHome);
-  const finishBoot = useCallback(() => setBooting(false), []);
+  const finishBoot = useCallback(() => {
+    setBooting(false);
+    window.dispatchEvent(new Event("site-open"));
+  }, []);
 
   useEffect(() => {
     const reveal = () => setShowChat(true);
@@ -43,6 +47,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
     <SoundProvider>
       {booting && <SiteLoader onComplete={finishBoot} />}
       {isHome ? <SmoothScrolling>{content}</SmoothScrolling> : content}
+      {!booting && <Snowfall />}
       {showChat && <ChatWidget />}
     </SoundProvider>
   );

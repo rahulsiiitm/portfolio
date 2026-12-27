@@ -1,4 +1,5 @@
 "use client";
+import SnowCaps from "./winter/SnowCaps";
 import experiences from "../../data/experience.json";
 
 export default function Experience() {
@@ -11,7 +12,7 @@ export default function Experience() {
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 sm:mb-20 md:mb-24">
                     <h2 className="text-4xl sm:text-5xl md:text-8xl font-black uppercase tracking-tighter leading-[0.8]">
                         Track <br /> <span className="text-transparent stroke-text">Record</span>
-                    </h2>
+                    <SnowCaps /></h2>
                     <div className="text-left md:text-right mt-6 md:mt-0">
                         <p className="text-[10px] md:text-xs font-mono text-gray-500 mb-1.5 md:mb-2">{"/// CAREER TRAJECTORY"}</p>
                         <div className="flex items-center justify-start md:justify-end gap-2">
@@ -48,7 +49,7 @@ export default function Experience() {
                                 <div className="w-full md:w-2/4">
                                     <h3 className="text-3xl sm:text-4xl md:text-6xl font-black uppercase leading-[0.9] mb-1.5 md:mb-2 text-white group-hover:text-black transition-colors duration-300">
                                         {exp.role}
-                                    </h3>
+                                    <SnowCaps /></h3>
                                     <p className="text-xs md:text-sm font-mono text-gray-400 group-hover:text-black/60 uppercase tracking-wider transition-colors">
                                         @ {exp.company}
                                     </p>

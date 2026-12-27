@@ -1,4 +1,5 @@
 "use client";
+import SnowCaps from "./winter/SnowCaps";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from 'next/navigation';
 import { ArrowRight, ChevronRight, Layers } from "lucide-react";
@@ -243,7 +244,7 @@ export default function Projects() {
         </div>
         <h2 className="text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-wide leading-none">
           Selected <span className="stroke-text">Works</span>
-        </h2>
+        <SnowCaps /></h2>
       </div>
 
       {/* HUD Speedometer */}
@@ -347,7 +348,7 @@ export default function Projects() {
               <div>
                 <h3 className="text-xl sm:text-2xl md:text-4xl font-black uppercase leading-[0.9] mb-2 md:mb-4 group-hover:text-red-500 transition-colors duration-300">
                   {project.title}
-                </h3>
+                <SnowCaps /></h3>
                 <p className="text-[11px] sm:text-xs md:text-sm text-gray-400 leading-relaxed line-clamp-3 md:line-clamp-4">
                   {project.description}
                 </p>
@@ -385,7 +386,7 @@ export default function Projects() {
             <div className="w-14 h-14 md:w-16 md:h-16 rounded-full border border-white/10 flex items-center justify-center mb-6 group-hover:bg-red-600 group-hover:border-red-600 transition-all duration-500">
               <Layers size={26} className="text-gray-500 group-hover:text-white transition-colors" />
             </div>
-            <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tighter mb-2">Full Archive</h3>
+            <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tighter mb-2">Full Archive<SnowCaps /></h3>
             <p className="text-[10px] font-mono text-gray-500 uppercase tracking-[0.15em] mb-8 max-w-[200px] leading-relaxed">
               Complete system directory // 12+ Modules
             </p>
@@ -431,7 +432,7 @@ export default function Projects() {
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent"></div>
               <div className="absolute bottom-6 left-6">
                 <span className="text-[10px] font-mono font-bold text-red-500 uppercase tracking-widest mb-2 block">TELEMETRY_STREAM</span>
-                <h4 id="project-dialog-title" className="text-3xl font-black italic text-white uppercase leading-none">{inspectProject.title}</h4>
+                <h4 id="project-dialog-title" className="text-3xl font-black italic text-white uppercase leading-none">{inspectProject.title}<SnowCaps /></h4>
               </div>
             </div>
 

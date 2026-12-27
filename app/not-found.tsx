@@ -1,4 +1,5 @@
 "use client";
+import SnowCaps from "./components/winter/SnowCaps";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import CurrentYear from "./components/CurrentYear";
@@ -156,7 +157,7 @@ export default function NotFound() {
             }}
           >
             404
-          </h1>
+          <SnowCaps /></h1>
           <h1
             aria-hidden
             className="absolute inset-0 text-[28vw] md:text-[22rem] font-black italic leading-none tracking-tighter text-red-600/20 pointer-events-none"

@@ -24,7 +24,7 @@ const JsonLd = () => {
     ],
     sameAs: [
       "https://github.com/rahulsiiitm",
-      "https://www.linkedin.com/in/rahulsiiitm",
+      "https://www.linkedin.com/in/rahulsharma2k4/",
     ],
   };
 
