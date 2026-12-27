@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSound } from "./SoundProvider";
 import { useGsapWhenVisible } from "./useGsapWhenVisible";
+import CurrentYear from "./CurrentYear";
 
 const TYPER_WORDS = ["FAST", "SCALABLE", "INTELLIGENT", "BOLD"];
 
@@ -256,7 +257,7 @@ export default function Footer() {
             <div className="w-full bg-black py-6 md:py-8 px-4 sm:px-6 md:px-12 border-t-4 border-white/20 z-20 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-6">
 
                 <div className="text-[9px] md:text-xs font-mono text-gray-500 tracking-widest uppercase text-center md:text-left">
-                    © 2026 Rahul Sharma // LOC: Searching...
+                    © <CurrentYear /> Rahul Sharma // LOC: Searching...
                 </div>
 
                 <div className="hidden md:flex gap-8 text-[10px] font-mono text-red-600 tracking-widest">

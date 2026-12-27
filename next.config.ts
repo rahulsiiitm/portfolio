@@ -57,6 +57,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  env: {
+    // Starting value for <CurrentYear />; the browser then uses the real date
+    NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()),
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 640, 768, 1024, 1280, 1536, 1920],

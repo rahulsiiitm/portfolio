@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import CurrentYear from './CurrentYear';
 
 export default function Hero() {
     return (
@@ -31,7 +32,7 @@ export default function Hero() {
                     <div className="flex items-center gap-2 md:gap-4 mb-3 md:mb-2">
                         <span className="h-[2px] w-6 md:w-10 bg-racing-red"></span>
                         <span className="text-[10px] md:text-sm font-bold tracking-[0.15em] md:tracking-[0.2em] uppercase text-gray-500">
-                            Portfolio • 2026
+                            Portfolio • <CurrentYear />
                         </span>
                     </div>
 

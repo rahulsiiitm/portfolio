@@ -95,7 +95,7 @@ export default async function OGImage() {
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <div style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: "#dc2626" }} />
             <span style={{ fontSize: "13px", fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase", color: "#dc2626" }}>
-              Portfolio — 2026
+              {`Portfolio — ${new Date().getFullYear()}`}
             </span>
           </div>
 

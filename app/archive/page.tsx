@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Cpu, Globe, Lock, Terminal } from "lucide-react";
 import projectsData from "../../data/projects.json";
 import { ammonite } from "../fonts";
+import CurrentYear from "../components/CurrentYear";
 
 export default function ArchivePage() {
   return (
@@ -35,7 +36,7 @@ export default function ArchivePage() {
                 archive<span className="text-red-600">.</span>
               </h1>
               <p className="mt-4 text-[10px] font-mono uppercase tracking-[0.4em] text-zinc-400 font-black">
-                System Directory // Complete Project Log 2023—2026
+                System Directory // Complete Project Log 2023—<CurrentYear />
               </p>
             </div>
             <div className="text-left md:text-right">
