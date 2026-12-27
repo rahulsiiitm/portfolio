@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { ArrowDownRight, ChevronDown, Code2, Github, Linkedin, Mail } from "lucide-react";
+import CurrentYear from "./CurrentYear";
 
 const menuLinks = [
   { label: "Home", href: "/", id: "01" },
@@ -135,7 +136,7 @@ export default function Navbar() {
           </aside>
 
           <main className="order-1 flex min-h-0 flex-col justify-center pt-1 md:order-2">
-            <p className={`mb-4 font-mono text-[10px] uppercase tracking-[0.32em] text-racing-red transition-all duration-500 ${isOpen ? "translate-y-0 opacity-100 delay-300" : "-translate-y-6 opacity-0"}`}>Portfolio index / 2026</p>
+            <p className={`mb-4 font-mono text-[10px] uppercase tracking-[0.32em] text-racing-red transition-all duration-500 ${isOpen ? "translate-y-0 opacity-100 delay-300" : "-translate-y-6 opacity-0"}`}>Portfolio index / <CurrentYear /></p>
             <div className="flex flex-col">
               {menuLinks.map((link, index) => (
                 <Link key={link.id} href={resolvedHref(link.href)} onClick={(event) => handleLinkClick(event, resolvedHref(link.href))} style={{ transitionDelay: isOpen ? `${360 + index * 55}ms` : "0ms" }} className={`group flex min-h-0 items-baseline gap-3 border-b border-white/10 py-[clamp(0.18rem,0.65vh,0.48rem)] transition-all duration-500 md:gap-5 ${isOpen ? "translate-y-0 opacity-100" : "-translate-y-8 opacity-0"}`}>

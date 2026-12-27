@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import CurrentYear from "./components/CurrentYear";
 
 const LOG_LINES = [
   "CAM_04 // FRONT_WING_CAM",
@@ -204,7 +205,7 @@ export default function NotFound() {
 
       {/* Bottom HUD bar */}
       <div className="absolute bottom-0 left-0 right-0 flex justify-between items-center px-8 py-3 text-[9px] font-mono tracking-[0.2em] uppercase border-t border-white/10 text-white/25">
-        <span>© 2026 R.SHARMA</span>
+        <span>© <CurrentYear /> R.SHARMA</span>
         <span>CAR 21 // IIIT MANIPUR</span>
         <span>VER 2.0.4</span>
       </div>

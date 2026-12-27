@@ -76,7 +76,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             Back to Projects
           </Link>
           <span className="text-[10px] font-mono tracking-widest uppercase text-zinc-400">
-            Deployed // 2026
+            Deployed // {project.year}
           </span>
         </nav>
 
