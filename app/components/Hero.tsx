@@ -55,7 +55,7 @@ export default function Hero() {
                     <div className="absolute bottom-6 md:bottom-10 left-4 sm:left-6 md:left-40 flex gap-4 md:gap-10 text-[9px] md:text-xs font-mono text-gray-400">
                         <div>
                             <p className="text-[8px] md:text-xs">LOC</p>
-                            <p className="text-black text-[10px] md:text-xs">IMPHAL, IN</p>
+                            <p className="text-black text-[10px] md:text-xs">SEARCHING...</p>
                         </div>
                         <div>
                             <p className="text-[8px] md:text-xs">STATUS</p>
