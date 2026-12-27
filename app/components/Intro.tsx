@@ -1,4 +1,5 @@
 "use client";
+import SnowCaps from "./winter/SnowCaps";
 import { useRef } from "react";
 import Image from 'next/image';
 import { useGsapWhenVisible } from "./useGsapWhenVisible";
@@ -60,8 +61,8 @@ export default function Intro() {
 
                     {/* Manifesto - MOBILE OPTIMIZED */}
                     <div ref={textRef} className="text-3xl sm:text-4xl md:text-6xl font-bold leading-[1.1] uppercase tracking-tight">
-                        <div className="overflow-hidden"><p className="intro-line">I do not just write code</p></div>
-                        <div className="overflow-hidden"><p className="intro-line">I engineer <span className="text-racing-red">Velocity</span></p></div>
+                        <div className="-mt-[0.2em] overflow-hidden pt-[0.2em]"><p className="intro-line">I do not just write code<SnowCaps /></p></div>
+                        <div className="-mt-[0.2em] overflow-hidden pt-[0.2em]"><p className="intro-line">I engineer <span className="text-racing-red">Velocity</span><SnowCaps /></p></div>
 
                         <div className="mt-6 sm:mt-7 md:mt-8 overflow-hidden">
                             <p className="intro-line text-base sm:text-lg md:text-2xl normal-case font-medium text-gray-600 max-w-xl leading-relaxed">

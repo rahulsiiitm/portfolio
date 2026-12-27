@@ -1,5 +1,6 @@
 "use client";
 
+import SnowCaps from "./winter/SnowCaps";
 import results from "../../data/achievements.json";
 
 export default function Achievements() {
@@ -21,7 +22,7 @@ export default function Achievements() {
                         </div>
                         <h2 className="text-6xl md:text-8xl font-black uppercase italic tracking-tighter leading-[0.8]">
                             Career <br /> <span className="text-transparent stroke-text">Highlights</span>
-                        </h2>
+                        <SnowCaps /></h2>
                     </div>
 
                     <div className="mt-8 md:mt-0 opacity-20">
@@ -64,7 +65,7 @@ export default function Achievements() {
                                 </div>
                                 <h3 className="text-sm md:text-2xl font-black uppercase italic tracking-tight group-hover:text-black transition-colors">
                                     {item.event}
-                                </h3>
+                                <SnowCaps /></h3>
                                 <p className="hidden md:block text-xs font-mono text-gray-500 mt-1 group-hover:text-black/70">
                                     {item.desc}
                                 </p>

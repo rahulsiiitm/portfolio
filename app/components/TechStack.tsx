@@ -1,4 +1,5 @@
 "use client";
+import SnowCaps from "./winter/SnowCaps";
 import { useState, useRef } from "react";
 import {
   Cpu,
@@ -78,7 +79,7 @@ export default function RacingStack() {
           </div>
           <h2 className="text-3xl sm:text-5xl md:text-7xl font-black italic tracking-tighter text-white">
             TECH <span className="text-transparent" style={{ WebkitTextStroke: "1px white" }}>SPECS</span>
-          </h2>
+          <SnowCaps /></h2>
         </div>
         <div className="hidden md:block text-right font-mono text-xs text-zinc-500">
           <p>CHASSIS: RS-2025-X</p>
@@ -121,7 +122,7 @@ export default function RacingStack() {
                       {group.icon}
                     </div>
                     <div>
-                      <h3 className="text-xl sm:text-2xl md:text-3xl font-black italic uppercase tracking-tighter">{group.label}</h3>
+                      <h3 className="text-xl sm:text-2xl md:text-3xl font-black italic uppercase tracking-tighter">{group.label}<SnowCaps /></h3>
                       <p className="text-red-500 font-mono text-[10px] md:text-xs tracking-widest">{group.sub}</p>
                     </div>
                   </div>
@@ -172,7 +173,7 @@ export default function RacingStack() {
                   <span className="text-red-600 font-mono text-[10px] md:text-xs font-bold">{group.id} {"//"}</span>
                   <h3 className="text-lg sm:text-xl md:text-2xl font-black italic uppercase tracking-wider text-zinc-600 group-hover:text-white transition-colors">
                     {group.label}
-                  </h3>
+                  <SnowCaps /></h3>
                 </div>
               </div>
 

@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import CurrentYear from './CurrentYear';
+import SnowCaps from './winter/SnowCaps';
+import { SantaHat } from './winter/art';
 
 export default function Hero() {
     return (
@@ -38,9 +40,10 @@ export default function Hero() {
 
                     {/* The Massive Name - MOBILE OPTIMIZED */}
                     <div>
-                        <h1 className="text-[3rem] sm:text-6xl md:text-[8.8rem] font-black leading-[0.9] tracking-tighter text-carbon-black uppercase">
+                        <h1 className="w-fit text-[3rem] sm:text-6xl md:text-[8.8rem] font-black leading-[0.9] tracking-tighter text-carbon-black uppercase">
                             Rahul <br />
-                            <span className="text-racing-red">Sharma</span>
+                            <span className="relative text-racing-red">Sharma<span aria-hidden="true" className="absolute right-[0.03em] top-[-0.25em] z-20 block w-[0.6em]"><SantaHat className="block w-full rotate-[7deg]" /></span></span>
+                            <SnowCaps />
                         </h1>
 
                         <p className="mt-4 md:mt-6 text-base sm:text-lg md:text-2xl font-medium text-gray-600 max-w-lg leading-relaxed">

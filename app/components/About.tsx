@@ -1,4 +1,5 @@
 "use client";
+import SnowCaps from "./winter/SnowCaps";
 import { useRef } from "react";
 import { useSound } from "./SoundProvider";
 import { useGsapWhenVisible } from "./useGsapWhenVisible";
@@ -147,7 +148,7 @@ export default function About() {
                             Bridging the Gap Between <br />
                             <span className="text-racing-red">Silicon Logic</span> & <br />
                             <span className="text-transparent stroke-text">Human Emotion</span>
-                        </h2>
+                        <SnowCaps /></h2>
                     </div>
 
                     {/* Content Body - MOBILE OPTIMIZED */}
@@ -183,7 +184,7 @@ export default function About() {
                     {/* Download Button - MOBILE OPTIMIZED */}
                     <div ref={buttonRef} className="mt-6 md:mt-7 relative z-10">
                         <a
-                            href="https://drive.google.com/file/d/1LTGCdLBjTUG-bQZyjuuKRGLFR4QqflKh/view?usp=sharing"
+                            href="https://drive.google.com/file/d/1EVLoZt8DwPJMZY5fADXn7Cj239774sc9/view?usp=sharing"
                             download="Rahul_Sharma_Resume.pdf"
                             target="_blank"
                             rel="noopener noreferrer"  // ← Add this

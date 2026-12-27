@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { SantaHat } from "../winter/art";
 import { Caveat } from "next/font/google";
 import { sfx } from "./sound";
 import Image from "next/image";
@@ -88,6 +89,8 @@ export default function ChatWidget() {
             <div className="absolute inset-0 bg-racing-red opacity-0 group-hover:opacity-20 transition-opacity rounded-full overflow-hidden pointer-events-none" />
             <Image src="/mask-circle.png" alt="Chat" fill sizes="64px" className="object-cover rounded-full" />
           </button>
+
+          <SantaHat className="pointer-events-none absolute -left-[17px] -top-[27px] z-20 w-[58px] -rotate-[20deg]" />
 
           {!isOpen && (
             <span className="absolute bottom-0 right-0 flex h-4 w-4 transform translate-x-1/4 translate-y-1/4 z-20">

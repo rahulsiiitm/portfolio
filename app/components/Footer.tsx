@@ -1,4 +1,5 @@
 "use client";
+import SnowCaps from "./winter/SnowCaps";
 import { useEffect, useRef, useState } from "react";
 import { useSound } from "./SoundProvider";
 import { useGsapWhenVisible } from "./useGsapWhenVisible";
@@ -174,11 +175,11 @@ export default function Footer() {
 
                     <h1 className="text-[9vw] sm:text-[7vw] lg:text-[6.2rem] leading-[0.8] font-black uppercase mb-6 md:mb-8 italic transform -skew-x-6 min-h-[3ch]">
                         Let&#39;s <br /> Build <br />
-                        <span className="text-transparent stroke-text">
+                        <span data-no-snow className="text-transparent stroke-text">
                             {displayText}
                             <span className="animate-pulse text-white">_</span>
                         </span>
-                    </h1>
+                    <SnowCaps /></h1>
 
                     <p className="max-w-md text-base md:text-lg font-medium opacity-90 leading-relaxed">
                         From <strong>IIIT Manipur</strong> to the world. Let&#39;s engineer solutions that break the speed limit.
@@ -195,7 +196,7 @@ export default function Footer() {
                     <h3 className="text-xl md:text-2xl font-black uppercase mb-6 md:mb-8 tracking-tighter flex items-center gap-3 md:gap-4">
                         <span className="w-4 h-4 md:w-5 md:h-5 border-2 border-red-600 border-t-transparent rounded-full animate-spin"></span>
                         Initialize Comms
-                    </h3>
+                    <SnowCaps /></h3>
 
                     <form onSubmit={onSubmit} className="flex flex-col gap-4 md:gap-5">
                         <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
