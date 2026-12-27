@@ -48,7 +48,6 @@ export const metadata: Metadata = {
     title: "Rahul Sharma | Full Stack & AI Engineer",
     description: "Full Stack & AI Engineer — machine learning, robotics & modern web. Building intelligent products that merge deep learning with clean UI.",
     images: [OG_IMAGE],
-    creator: "@rahulsiiitm",
   },
   robots: {
     index: true,
