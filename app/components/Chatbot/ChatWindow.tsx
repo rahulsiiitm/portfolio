@@ -4,19 +4,20 @@ import { useRef, useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useChat } from "@ai-sdk/react";
 import { TextStreamChatTransport, type UIMessage } from "ai";
-import { SendHorizontal, Minus, User, Bot, Cpu, RotateCcw, ChevronDown, Bug, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, RotateCcw, X } from "lucide-react";
 import MessageBubble from "@/app/components/Chatbot/MessageBubble";
 import { sfx } from "./sound";
-import { Outfit, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Image from "next/image";
 
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
-const jbMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jbmono" });
+const ammonite = localFont({ src: "../../fonts/Ammonite.otf", variable: "--font-ammonite" });
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 const SESSION_STORAGE_KEY = "zero_chat_session";
 const MAX_INPUT_CHARS = 4000;
 const SESSION_TIMEOUT_MS = 12_000;
 const HISTORY_TIMEOUT_MS = 8_000;
+const OFFLINE_MESSAGE = "I can't reach my server right now. Give it a minute, then try again.";
+const SEND_FAILED_MESSAGE = "That message didn't go through. Please send it again.";
 
 async function fetchWithTimeout(input: RequestInfo | URL, init: RequestInit = {}, timeoutMs = SESSION_TIMEOUT_MS) {
   const controller = new AbortController();
@@ -116,80 +117,51 @@ function serializeChatHistory(messages: UIMessage[]) {
     .slice(-10);
 }
 
-function SpideyThinker() {
-  return (
-    <motion.div
-      className="relative h-[76px] w-[100px] overflow-visible"
-      role="status"
-      aria-label="Zero is thinking"
-      initial={{ opacity: 0, scale: 0.82 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.78, y: -7 }}
-      transition={{ duration: 0.24, ease: "easeOut" }}
-    >
-      <svg viewBox="0 0 116 88" className="h-full w-full overflow-visible" aria-hidden="true">
-        <defs>
-          <clipPath id="thinkerMaskClip"><circle cx="58" cy="58" r="25" /></clipPath>
-          <filter id="thinkerGlow" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="2.5" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-        </defs>
+// Web lines run out from the middle of the mask at (71, 75), the same spot the CSS puts the mask.
+const WEB_PATHS = (() => {
+  const [x, y, spokes] = [71, 75, 18];
+  const step = (Math.PI * 2) / spokes;
+  const at = (radius: number, angle: number) => `${(x + radius * Math.cos(angle)).toFixed(1)} ${(y + radius * Math.sin(angle)).toFixed(1)}`;
+  const lines = Array.from({ length: spokes }, (_, i) => `M${x} ${y}L${at(720, i * step)}`);
+  const rings = Array.from({ length: 19 }, (_, ring) => {
+    const radius = 66 + ring * 34;
+    return Array.from({ length: spokes }, (_, i) => `${i ? "" : `M${at(radius, 0)}`}Q${at(radius * 0.9, (i + 0.5) * step)} ${at(radius, (i + 1) * step)}`).join("");
+  });
+  return [...lines, ...rings].join("");
+})();
 
-        {[0, 1, 2].map((wave) => (
-          <motion.path
-            key={wave}
-            d={`M${18 + wave * 10} ${43 - wave * 4} Q58 ${-4 + wave * 12} ${98 - wave * 10} ${43 - wave * 4}`}
-            fill="none"
-            stroke={wave === 0 ? "#d62e37" : "rgba(255,255,255,0.72)"}
-            strokeWidth={wave === 0 ? 2.2 : 1.2}
-            strokeLinecap="round"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: [0, 1, 1], opacity: [0, 0.95 - wave * 0.2, 0] }}
-            transition={{ duration: 1.24, repeat: Infinity, delay: wave * 0.14, ease: "easeOut" }}
-          />
-        ))}
+// Comic "spider-sense" squiggles that fan out around the mask while Zero is thinking.
+const SENSE_PATHS = Array.from({ length: 7 }, (_, i) => {
+  const angle = (-170 + i * 26.6) * (Math.PI / 180);
+  return [60, 65, 70, 75].map((radius, k) => {
+    const side = k % 2 ? 3.5 : -3.5;
+    return `${k ? "L" : "M"}${(80 + radius * Math.cos(angle) - side * Math.sin(angle)).toFixed(1)} ${(80 + radius * Math.sin(angle) + side * Math.cos(angle)).toFixed(1)}`;
+  }).join("");
+});
 
-        <motion.g animate={{ opacity: [0.18, 1, 0.18] }} transition={{ duration: 0.82, repeat: Infinity, ease: "easeInOut" }} stroke="#d62e37" strokeWidth="1.8" strokeLinecap="round">
-          <path d="m17 52-8-4m8 15-10 2m92-13 8-4m-8 15 10 2" />
-        </motion.g>
+const STATUS_TEXT = {
+  online: "Your friendly AI assistant",
+  checking: "Waking up...",
+  offline: "Offline right now",
+};
 
-        <motion.circle
-          cx="58"
-          cy="58"
-          r="29"
-          fill="rgba(9,10,13,0.86)"
-          stroke="rgba(214,46,55,0.55)"
-          strokeWidth="1.2"
-          strokeDasharray="3 6"
-          animate={{ rotate: 360, scale: [0.96, 1.05, 0.96] }}
-          transition={{ rotate: { duration: 7, repeat: Infinity, ease: "linear" }, scale: { duration: 1.3, repeat: Infinity, ease: "easeInOut" } }}
-          style={{ transformOrigin: "58px 58px" }}
-        />
-
-        <motion.g
-          filter="url(#thinkerGlow)"
-          animate={{ y: [1, -1.5, 1], scale: [0.97, 1.035, 0.97] }}
-          transition={{ duration: 1.12, repeat: Infinity, ease: "easeInOut" }}
-          style={{ transformOrigin: "58px 58px" }}
-        >
-          <image href="/mask-circle.png" x="33" y="33" width="50" height="50" preserveAspectRatio="xMidYMid slice" clipPath="url(#thinkerMaskClip)" />
-          <circle cx="58" cy="58" r="25" fill="none" stroke="#07080a" strokeWidth="2.5" />
-          <circle cx="58" cy="58" r="23.5" fill="none" stroke="rgba(255,255,255,0.34)" strokeWidth="0.8" />
-        </motion.g>
-
-        <motion.path d="M28 72h10m40 0h10" stroke="#d62e37" strokeWidth="1.4" strokeLinecap="round" animate={{ opacity: [0.2, 0.9, 0.2] }} transition={{ duration: 0.9, repeat: Infinity }} />
-      </svg>
-    </motion.div>
-  );
+function messageText(message: UIMessage) {
+  return message.parts
+    .filter((part) => part.type === "text")
+    .map((part) => (part as { type: "text"; text: string }).text)
+    .join("")
+    .trim();
 }
+
 export default function ChatWindow({
   isOpen,
   onClose,
+  onReachable,
   serverState,
 }: {
   isOpen: boolean;
   onClose: () => void;
+  onReachable: () => void;
   serverState: "checking" | "online" | "offline";
 }) {
   const [input, setInput] = useState("");
@@ -200,6 +172,7 @@ export default function ChatWindow({
   const [sessionToken, setSessionToken] = useState<string>("");
   const [historyLoading, setHistoryLoading] = useState(true);
   const [chatError, setChatError] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const conversationTouched = useRef(false);
 
   const backendUrl = process.env.NEXT_PUBLIC_CHAT_API_URL || "http://localhost:8000/api/chat";
@@ -272,6 +245,7 @@ export default function ChatWindow({
           }, HISTORY_TIMEOUT_MS);
         }
 
+        if (active) onReachable();
         if (!response.ok) throw new Error(`History request failed: ${response.status}`);
         const data = await response.json() as { messages?: Array<{ role: string; content?: string }> };
         if (!active || conversationTouched.current) return;
@@ -285,8 +259,8 @@ export default function ChatWindow({
           );
           setMessages(formatted);
         }
-      } catch (error) {
-        if (active && !sessionReady) setChatError(error instanceof Error ? error.message : "Zero failed to initialize.");
+      } catch {
+        if (active && !sessionReady) setChatError(OFFLINE_MESSAGE);
       } finally {
         if (active) setHistoryLoading(false);
       }
@@ -295,7 +269,7 @@ export default function ChatWindow({
     return () => {
       active = false;
     };
-  }, [baseUrl, setMessages]);
+  }, [baseUrl, setMessages, onReachable, attempt]);
 
   const customSendMessage = (text: string) => {
     if (!sessionId || !sessionToken) return;
@@ -308,19 +282,13 @@ export default function ChatWindow({
         headers: { "X-Session-Token": sessionToken },
       },
     ).catch(() => {
-      setChatError("Zero hit a communication error. Please try again.");
+      setChatError(SEND_FAILED_MESSAGE);
     });
   };
 
   const isTyping = status === "submitted" || status === "streaming";
   const latestMessage = messages[messages.length - 1];
-  const latestAssistantText = latestMessage?.role === "assistant"
-    ? latestMessage.parts
-        .filter((part) => part.type === "text")
-        .map((part) => (part as { type: "text"; text: string }).text)
-        .join("")
-        .trim()
-    : "";
+  const latestAssistantText = latestMessage?.role === "assistant" ? messageText(latestMessage) : "";
   const showThinker = isTyping && !latestAssistantText;
 
   useEffect(() => {
@@ -353,7 +321,7 @@ export default function ChatWindow({
   }, [status]);
 
   useEffect(() => {
-    if (sdkError) setChatError("Zero hit a communication error. Please try again.");
+    if (sdkError) setChatError(SEND_FAILED_MESSAGE);
   }, [sdkError]);
 
   const adjustHeight = () => {
@@ -402,8 +370,8 @@ export default function ChatWindow({
       setSessionToken(nextSession.token);
       setMessages(INITIAL_MESSAGES);
       setInput("");
-    } catch (error) {
-      setChatError(error instanceof Error ? error.message : "Zero could not start a fresh chat.");
+    } catch {
+      setChatError(OFFLINE_MESSAGE);
     } finally {
       setHistoryLoading(false);
     }
@@ -446,169 +414,156 @@ export default function ChatWindow({
   }, []);
 
   const suggestions = [
-    { label: "Who is Rahul?", icon: <User size={13} className="text-racing-red shrink-0" /> },
-    { label: "His projects", icon: <Bot size={13} className="text-racing-red shrink-0" /> },
-    { label: "Work experience", icon: <Cpu size={13} className="text-racing-red shrink-0" /> },
-    { label: "Skills & technologies", icon: <Sparkles size={13} className="text-racing-red shrink-0" /> },
+    { label: "Who is Rahul?", question: "Who is Rahul?" },
+    { label: "His projects", question: "His projects" },
+    { label: "Experience", question: "Work experience" },
+    { label: "Skills", question: "Skills & technologies" },
   ];
+  const ready = Boolean(sessionId && sessionToken) && !historyLoading;
 
   const handleSuggestionClick = (text: string) => {
-    if (!sessionId || !sessionToken || historyLoading || isTyping) return;
+    if (!ready || isTyping) return;
     sfx.send();
     customSendMessage(text);
   };
 
+  const headerButton = "zero-round-button bg-[#111111] text-white hover:bg-white hover:text-[#111111] disabled:cursor-wait disabled:opacity-60";
+
   return (
     <motion.div
+      role="dialog"
+      aria-label="Chat with Zero, Rahul's AI assistant"
       initial={{ opacity: 0, y: 30 }}
       animate={isOpen ? { opacity: 1, y: 0, visibility: "visible" } : { opacity: 0, y: 30, visibility: "hidden" }}
       transition={{ duration: 0.2, ease: "easeOut" }}
       aria-hidden={!isOpen}
       style={{ height: viewportHeight ? `${viewportHeight}px` : undefined }}
-      className={`chat-hud-shell fixed inset-0 sm:inset-auto sm:bottom-24 sm:right-6 w-full sm:w-[430px] h-[100dvh] sm:h-[580px] max-h-[100dvh] sm:max-h-[calc(100dvh-120px)] bg-[#08090c] sm:border sm:border-red-500/55 sm:rounded-[15px] flex flex-col overflow-hidden z-[100] origin-bottom sm:origin-center sm:shadow-[0_22px_70px_rgba(0,0,0,0.62),0_0_32px_rgba(214,46,55,0.18)] ${isOpen ? "pointer-events-auto" : "pointer-events-none"} ${outfit.className} ${outfit.variable} ${jbMono.variable}`}
+      className={`chat-hud-shell fixed inset-0 sm:inset-auto sm:bottom-24 sm:right-6 w-full sm:w-[430px] h-[100dvh] sm:h-[620px] max-h-[100dvh] sm:max-h-[calc(100dvh-120px)] bg-racing-red sm:rounded-[22px] overflow-hidden z-[130] sm:shadow-[0_24px_60px_rgba(80,8,14,0.36)] ${isOpen ? "pointer-events-auto" : "pointer-events-none"} ${ammonite.variable}`}
     >
-      <div className="relative bg-[#f4f4f4] px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] sm:pt-3 flex items-center justify-between border-b border-red-500/25 shrink-0 overflow-hidden">
-        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-racing-red to-transparent" />
-        <div className="absolute right-[-34px] top-0 h-full w-28 -skew-x-[20deg] bg-gradient-to-l from-red-700/90 to-racing-red/15" />
-        <div className="flex items-center gap-3">
-          <div className="relative w-10 h-10 rounded-full flex items-center justify-center border border-red-500/70 overflow-hidden bg-[#090a0d] shrink-0 shadow-[0_0_16px_rgba(214,46,55,0.24)]">
-            <Image src="/mask-circle.png" alt="Zero" width={36} height={36} className="h-full w-full object-cover" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2 mt-1">
-              <h3 className="text-racing-red text-xl font-black italic leading-none tracking-wide lowercase">zero</h3>
-              <span className={`w-1.5 h-1.5 rounded-full ${showThinker ? "bg-racing-red" : serverState === "online" ? "bg-emerald-500" : serverState === "checking" ? "bg-zinc-400" : "bg-zinc-600"} animate-pulse`} />
-              <span className="text-[9px] font-semibold text-zinc-400 tracking-widest uppercase">
-                {showThinker ? "thinking" : serverState}
-              </span>
-            </div>
-            <p className="text-[10px] text-zinc-500 mt-0.5 font-medium tracking-wide">Rahul&#39;s AI assistant</p>
-          </div>
-        </div>
+      <div className="flex h-full flex-col">
+        <header className="zero-header relative shrink-0 overflow-hidden text-white">
+          <svg className="zero-web" viewBox="0 -60 720 320" width="720" height="320" fill="none" stroke="#a81f28" strokeWidth="1.4" aria-hidden="true">
+            <path d={WEB_PATHS} />
+          </svg>
 
-        <div className="flex items-center gap-1">
-          {messages.length > 1 && (
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={() => void refreshChat()}
-              disabled={historyLoading || isTyping}
-              title="Start a fresh chat"
-              aria-label="Start a fresh chat"
-              className="relative z-10 p-2 border border-zinc-300/80 rounded-[7px] transition-colors text-zinc-500 hover:text-zinc-950 hover:border-zinc-900 bg-white/70 disabled:cursor-wait disabled:opacity-50"
-            >
-              <RotateCcw size={15} />
-            </motion.button>
-          )}
-          <button onClick={onClose} aria-label="Close chat" className="relative z-10 p-2 border border-zinc-300/80 rounded-[7px] transition-colors text-zinc-500 hover:text-zinc-950 hover:border-zinc-900 bg-white/70">
-            <Minus size={18} />
-          </button>
-        </div>
-      </div>
-
-      <div className="chat-spidey-grid flex-1 relative overflow-hidden min-h-0 bg-[#0b0d11] border-t border-white/5">
-
-        <div ref={scrollContainerRef} onScroll={handleScroll} className="chat-scroll-area h-full overflow-y-auto overscroll-contain px-3.5 sm:px-4 pt-3.5 pb-2 custom-scrollbar bg-transparent relative">
-          <div className="relative z-10 space-y-2.5">
-            {chatError && (
-              <div role="alert" className="rounded-[8px] border border-red-500/35 bg-red-500/10 px-3 py-2 text-[11px] leading-5 text-red-200">
-                {chatError}
-              </div>
+          <div className="zero-mask">
+            {showThinker && (
+              <svg className="zero-sense" viewBox="0 0 160 160" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {SENSE_PATHS.map((d, i) => <path key={d} d={d} style={{ animationDelay: `${Math.abs(i - 3) * 90}ms` }} />)}
+              </svg>
             )}
-            {messages.map((message, i) => (
-              <motion.div key={message.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
-                <MessageBubble message={message} isLast={i === messages.length - 1 && isTyping} />
-              </motion.div>
-            ))}
+            <Image src="/mask-circle.png" alt="" fill sizes="98px" className="rounded-full object-cover" />
+          </div>
+
+          <div className="zero-title">
+            <h3 className="zero-name font-ammonite lowercase leading-none">zero</h3>
+            <p className="mt-1.5 text-[13px] font-bold leading-tight">{showThinker ? "Thinking..." : STATUS_TEXT[serverState]}</p>
+          </div>
+
+          <div className="zero-actions">
+            {messages.length > 1 && (
+              <button type="button" onClick={() => void refreshChat()} disabled={historyLoading || isTyping} title="Start a fresh chat" aria-label="Start a fresh chat" className={headerButton}>
+                <RotateCcw size={16} />
+              </button>
+            )}
+            <button type="button" onClick={onClose} aria-label="Close chat" className={headerButton}>
+              <X size={18} />
+            </button>
+          </div>
+        </header>
+
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-[22px] bg-[#14151a]">
+          <div className="relative min-h-0 flex-1">
+            <div ref={scrollContainerRef} onScroll={handleScroll} className="chat-scroll-area zero-scroll h-full overflow-y-auto overscroll-contain px-4 pb-3 pt-5 sm:px-[18px]">
+              <div className="space-y-3.5">
+                {messages.map((message, i) => {
+                  if (message.role === "assistant" && !messageText(message)) return null;
+                  return (
+                    <motion.div key={message.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
+                      <MessageBubble message={message} isLast={i === messages.length - 1 && isTyping} canCopy={message.id !== INITIAL_MESSAGES[0].id} />
+                    </motion.div>
+                  );
+                })}
+                {showThinker && (
+                  <div role="status" aria-label="Zero is thinking" className="zero-typing">
+                    <span /><span /><span />
+                  </div>
+                )}
+                {chatError && (
+                  <div role="alert" className="rounded-[14px] border border-racing-red bg-racing-red/15 px-4 py-3 text-[14px] font-medium leading-relaxed text-white">
+                    <p>{chatError}</p>
+                    {!ready && (
+                      <button type="button" onClick={() => setAttempt((n) => n + 1)} className="mt-2.5 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#111111] transition-colors hover:bg-zinc-200">
+                        Try again
+                      </button>
+                    )}
+                  </div>
+                )}
+                <div ref={messagesEndRef} />
+              </div>
+            </div>
+
             <AnimatePresence>
-              {showThinker && (
-                <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -5 }} className="flex justify-start pl-1">
-                  <SpideyThinker />
-                </motion.div>
+              {showScrollBtn && (
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, x: "-50%", y: 10 }}
+                  animate={{ opacity: 1, x: "-50%", y: 0 }}
+                  exit={{ opacity: 0, x: "-50%", y: 10 }}
+                  onClick={scrollToBottom}
+                  className="absolute bottom-3 left-1/2 z-20 flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[13px] font-bold text-[#111111] shadow-[0_6px_20px_rgba(0,0,0,0.5)]"
+                >
+                  <ChevronDown size={15} className="text-racing-red" />
+                  Scroll down
+                </motion.button>
               )}
             </AnimatePresence>
-            <div ref={messagesEndRef} />
           </div>
-        </div>
 
-        <AnimatePresence>
-          {showScrollBtn && (
-            <motion.button
-              initial={{ opacity: 0, x: "-50%", y: 10 }}
-              animate={{ opacity: 1, x: "-50%", y: 0 }}
-              exit={{ opacity: 0, x: "-50%", y: 10 }}
-              onClick={scrollToBottom}
-              className="absolute bottom-4 left-1/2 flex items-center gap-1.5 px-3.5 py-1.5 bg-[#0a0b0d]/80 backdrop-blur-md border border-white/10 rounded-[8px] text-[11px] font-medium text-zinc-200 hover:bg-[#0a0b0d] hover:text-white transition-colors shadow-[0_4px_20px_rgba(0,0,0,0.6)] z-20 group"
-            >
-              <ChevronDown size={13} className="text-racing-red group-hover:translate-y-[2px] transition-transform" />
-              <span className="tracking-wide">Scroll down</span>
-            </motion.button>
-          )}
-        </AnimatePresence>
-      </div>
-
-      <AnimatePresence>
-        {messages.length <= 1 && (
-          <motion.div initial={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2 }} className="px-3.5 sm:px-4 pb-2 bg-[#0d0e11] overflow-hidden">
-            <div className="flex items-center gap-2 mb-2">
-              <div className="h-px w-6 bg-racing-red" />
-              <span className="text-[9px] font-bold text-zinc-500 tracking-[0.2em] uppercase">Try asking</span>
-              <div className="h-px flex-1 bg-white/5" />
-            </div>
-            <div className="grid grid-cols-2 gap-1.5">
-              {suggestions.map((s, i) => (
-                <motion.button
-                  key={i}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => handleSuggestionClick(s.label)}
-                  disabled={!sessionId || !sessionToken || historyLoading || isTyping}
-                  className="slant-action flex min-w-0 items-center gap-2 px-3 py-2 text-[11px] text-zinc-400 border border-white/10 rounded-[6px] hover:text-white hover:border-racing-red/50 transition-all bg-white/[0.035] text-left disabled:opacity-50"
+          {messages.length <= 1 && !chatError && (
+            <div className="flex shrink-0 flex-wrap gap-1.5 px-4 pb-3 sm:px-[18px]">
+              {suggestions.map(({ label, question }) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => handleSuggestionClick(question)}
+                  disabled={!ready || isTyping}
+                  className="whitespace-nowrap rounded-full bg-[#24262e] px-[13px] py-2 text-[13px] font-bold text-white transition-colors hover:bg-racing-red disabled:text-zinc-400 disabled:hover:bg-[#24262e]"
                 >
-                  {s.icon}
-                  <span className="truncate">{s.label}</span>
-                </motion.button>
+                  {label}
+                </button>
               ))}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
 
-      <div className="relative px-3 pt-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:pb-3 bg-[#090a0d] border-t border-red-500/25 before:absolute before:top-0 before:left-3 before:h-px before:w-16 before:bg-racing-red">
-        <form onSubmit={handleSubmit} className="flex items-center gap-2">
-          <textarea
-            ref={textareaRef}
-            value={input}
-            onChange={handleInputChange}
-            onKeyDown={handleKeyDown}
-            maxLength={MAX_INPUT_CHARS}
-            disabled={historyLoading || !sessionId || !sessionToken}
-            onFocus={() => {
-              if (window.innerWidth < 640) setTimeout(() => window.scrollTo(0, 0), 100);
-            }}
-            placeholder="Ask about Rahul..."
-            rows={1}
-            className="flex-1 bg-[#111319] text-white border border-white/10 rounded-[8px] px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:border-racing-red/70 focus:shadow-[0_0_0_1px_rgba(214,46,55,0.16)] transition-all placeholder:text-zinc-600 resize-none leading-relaxed overflow-hidden shadow-inner"
-            style={{ minHeight: "40px", maxHeight: "120px" }}
-          />
-
-          <motion.button
-            type="submit"
-            aria-label="Send message"
-            disabled={!input.trim() || isTyping || historyLoading || !sessionId || !sessionToken}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="chat-send-cut shrink-0 w-10 h-10 flex items-center justify-center rounded-[7px] bg-gradient-to-br from-red-600 via-red-700 to-red-900 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_0_18px_rgba(214,46,55,0.38)] border border-red-400/40"
-          >
-            <SendHorizontal size={17} />
-          </motion.button>
-        </form>
-
-        <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-2 sm:mt-3 pb-1 text-[9px] sm:text-[10px] text-zinc-500 font-sans select-none">
-          <div className="h-[1px] w-6 sm:w-12 bg-gradient-to-r from-transparent via-red-900/60 to-red-600/50" />
-          <Bug size={14} className="text-racing-red shrink-0 stroke-[2.2]" />
-          <span className="text-zinc-500 tracking-wide font-medium">I survived my trip to Manipur!</span>
-          <div className="h-[1px] w-6 sm:w-12 bg-gradient-to-l from-transparent via-red-900/60 to-red-600/50" />
+          <div className="shrink-0 px-3.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] pt-1 sm:px-4">
+            <form onSubmit={handleSubmit} className="flex items-end rounded-[26px] bg-white p-[5px] pl-[18px] focus-within:shadow-[0_0_0_2px_#14151a,0_0_0_4px_#d62e37]">
+              <textarea
+                ref={textareaRef}
+                value={input}
+                onChange={handleInputChange}
+                onKeyDown={handleKeyDown}
+                maxLength={MAX_INPUT_CHARS}
+                disabled={!ready}
+                onFocus={() => {
+                  if (window.innerWidth < 640) setTimeout(() => window.scrollTo(0, 0), 100);
+                }}
+                aria-label="Ask Zero about Rahul"
+                placeholder={ready ? "Ask about Rahul..." : historyLoading ? "Connecting..." : "Zero is offline"}
+                rows={1}
+                className="zero-input min-h-[42px] max-h-[120px] flex-1 resize-none bg-transparent py-[9px] text-base font-semibold leading-6 text-[#111111] placeholder:text-[#666666] focus:outline-none sm:text-[15px]"
+              />
+              <button
+                type="submit"
+                aria-label="Send message"
+                disabled={!input.trim() || isTyping || !ready}
+                className="ml-2 grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-racing-red text-white transition-[background-color,transform] hover:bg-red-700 active:scale-95 disabled:cursor-not-allowed"
+              >
+                <ArrowRight size={19} strokeWidth={2.4} />
+              </button>
+            </form>
+            <p className="zero-joke mt-2 select-none text-center text-[12px] font-medium text-zinc-400">I survived my trip to Manipur!</p>
+          </div>
         </div>
       </div>
     </motion.div>

@@ -135,41 +135,132 @@ body {
   transform: translateY(0) scale(0.98);
 }
 
-/* Spider HUD treatment used by Zero's chat console. */
+/* Zero's chat window: a red web header with a big mask, above a dark message sheet. */
 .chat-hud-shell {
+  --zero-safe: env(safe-area-inset-top, 0px);
+  --zero-header: 150px;
+  --zero-mask: 98px;
+  --zero-x: 71px;
+  --zero-y: 75px;
   isolation: isolate;
+  container: zero / size;
 }
 
-.chat-hud-shell::after {
-  content: "";
+.zero-header {
+  height: calc(var(--zero-header) + var(--zero-safe));
+}
+
+.zero-web {
   position: absolute;
-  inset: 7px;
-  z-index: 80;
-  pointer-events: none;
-  border: 1px solid rgba(255, 255, 255, 0.025);
+  max-width: none;
+  left: calc(var(--zero-x) - 71px);
+  top: calc(var(--zero-y) + var(--zero-safe) - 135px);
 }
 
-.chat-spidey-grid {
-  background-image:
-    linear-gradient(180deg, rgba(7, 8, 11, 0.18), rgba(7, 8, 11, 0.44)),
-    url("/web-watermark.png");
-  background-size: 100% 100%, 165% auto;
-  background-position: center, center 38%;
-  background-repeat: no-repeat;
-}
-
-.chat-spidey-grid::after {
-  content: "";
+.zero-mask {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 0 45%, rgba(255, 255, 255, 0.018) 45% 47%, transparent 47% 100%);
+  width: var(--zero-mask);
+  height: var(--zero-mask);
+  left: calc(var(--zero-x) - var(--zero-mask) / 2);
+  top: calc(var(--zero-y) + var(--zero-safe) - var(--zero-mask) / 2);
+  border-radius: 999px;
+  box-shadow: 0 0 0 5px #111111;
 }
 
-.chat-send-cut {
-  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+.zero-sense {
+  position: absolute;
+  inset: calc(var(--zero-mask) * -0.3163);
+  width: auto;
+  height: auto;
 }
 
+.zero-sense path {
+  animation: zero-sense 900ms ease-in-out infinite;
+}
+
+@keyframes zero-sense {
+  0%, 100% { opacity: 0.15; }
+  45% { opacity: 1; }
+}
+
+.zero-title {
+  position: absolute;
+  left: calc(var(--zero-x) + var(--zero-mask) / 2 + 22px);
+  right: 16px;
+  top: calc(var(--zero-y) + var(--zero-safe));
+  transform: translateY(-50%);
+}
+
+.zero-name {
+  font-size: 42px;
+}
+
+.zero-actions {
+  position: absolute;
+  top: calc(12px + var(--zero-safe));
+  right: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.zero-round-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 999px;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.zero-typing {
+  display: flex;
+  width: max-content;
+  gap: 6px;
+  border-radius: 4px 16px 16px 16px;
+  background: #24262e;
+  padding: 17px 16px;
+}
+
+.zero-typing span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  animation: zero-typing 1s ease-in-out infinite;
+}
+
+.zero-typing span:nth-child(2) { animation-delay: 140ms; }
+.zero-typing span:nth-child(3) { animation-delay: 280ms; }
+
+@keyframes zero-typing {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+
+.zero-scroll {
+  scrollbar-color: #3b3e49 transparent;
+  scrollbar-width: thin;
+}
+
+/* Short windows and open phone keyboards: keep the room for messages. */
+@container zero (max-height: 520px) {
+  .zero-header, .zero-web, .zero-mask, .zero-sense, .zero-title, .zero-actions {
+    --zero-header: 78px;
+    --zero-mask: 52px;
+    --zero-x: 46px;
+    --zero-y: 39px;
+  }
+  .zero-name { font-size: 28px; }
+  .zero-title { left: calc(var(--zero-x) + var(--zero-mask) / 2 + 16px); }
+  .zero-actions { top: calc(20px + var(--zero-safe)); }
+  .zero-joke { display: none; }
+}
+
+/* Copy stays out of the way until a message is hovered or focused; touch screens always show it. */
+@media (hover: hover) {
+  .zero-copy { opacity: 0; transition: opacity 140ms ease, color 140ms ease; }
+  .group:hover > .zero-copy, .zero-copy:focus-visible { opacity: 1; }
+}
 
 /* Entry loading screen, matching the garage site: red skewed tiles with a waving flag. */
 .site-loader {

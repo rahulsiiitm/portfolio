@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { Caveat } from "next/font/google";
 import { sfx } from "./sound";
@@ -45,6 +45,8 @@ export default function ChatWidget() {
     };
   }, [baseUrl]);
 
+  const markOnline = useCallback(() => setServerState("online"), []);
+
   const toggle = () => {
     if (!isOpen) sfx.open(); else sfx.close();
     if (!isOpen) setHasOpened(true);
@@ -59,21 +61,15 @@ export default function ChatWidget() {
         <ChatWindow
           isOpen={isOpen}
           serverState={serverState}
+          onReachable={markOnline}
           onClose={() => { sfx.close(); setIsOpen(false); }}
         />
       )}
 
       <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-end pointer-events-none">
         {!isOpen && (
-          <div className="zero-chat-hint hidden lg:flex items-center gap-2 mr-4 pointer-events-none">
-            <div className={`text-zinc-300 text-xl tracking-wide whitespace-nowrap flex flex-col items-center leading-tight ${caveat.className}`}>
-              <span>Tap to chat</span>
-              <span>with ZERO</span>
-            </div>
-            <svg width="62" height="32" viewBox="0 0 100 50" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-zinc-400">
-              <path d="M5,15 Q50,45 95,25" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-              <path d="M85,15 L97,24 L85,35" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-            </svg>
+          <div className={`zero-chat-hint hidden lg:block mr-4 rounded-[16px_16px_4px_16px] bg-[#14151a] px-4 py-2 text-xl leading-tight text-white shadow-[0_8px_24px_rgba(0,0,0,0.22)] ${caveat.className}`}>
+            Tap to chat with ZERO
           </div>
         )}
 
