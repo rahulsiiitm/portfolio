@@ -47,7 +47,7 @@ const securityHeaders = [
       // Media: self (for audio files)
       "media-src 'self'",
       // Connections: self + AI API providers + Vercel + Backend + Google Analytics
-      "connect-src 'self' https://api.x.ai https://generativelanguage.googleapis.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://rahul-ai.onrender.com http://localhost:8000 https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+      "connect-src 'self' https://api.x.ai https://generativelanguage.googleapis.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://rahul-ai.onrender.com http://localhost:8000 https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com",
       // Frames: YouTube only (for project demo iframes)
       "frame-src https://www.youtube.com https://www.youtube-nocookie.com",
       // Workers
