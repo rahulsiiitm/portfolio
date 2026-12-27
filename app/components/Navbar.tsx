@@ -19,7 +19,7 @@ const menuLinks = [
 
 const socials = [
   { label: "GitHub", href: "https://github.com/rahulsiiitm", icon: Github },
-  { label: "LinkedIn", href: "https://linkedin.com/in/rahulsiiitm", icon: Linkedin },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/rahulsharma2k4/", icon: Linkedin },
   { label: "LeetCode", href: "https://leetcode.com/u/rahul2k4/", icon: Code2 },
   { label: "Email", href: "mailto:rahulsharma.hps@gmail.com", icon: Mail },
 ];

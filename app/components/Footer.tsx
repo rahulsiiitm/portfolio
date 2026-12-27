@@ -271,7 +271,7 @@ export default function Footer() {
                 </div>
 
                 <nav className="flex flex-wrap gap-4 sm:gap-6 md:gap-8 text-xs font-bold uppercase tracking-[0.15em] md:tracking-[0.2em] text-white" aria-label="Social links">
-                    <a href="https://linkedin.com/in/rahulsiiitm" target="_blank" rel="noopener noreferrer" className="hover:text-red-600 transition-colors">
+                    <a href="https://www.linkedin.com/in/rahulsharma2k4/" target="_blank" rel="noopener noreferrer" className="hover:text-red-600 transition-colors">
                         LinkedIn
                     </a>
                     <a href="https://github.com/rahulsiiitm" target="_blank" rel="noopener noreferrer" className="hover:text-red-600 transition-colors">
