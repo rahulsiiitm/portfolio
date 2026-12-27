@@ -3,8 +3,7 @@
 import { UIMessage } from "ai";
 import { motion } from "framer-motion";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { Copy, Check, CheckCheck } from "lucide-react";
-import Image from "next/image";
+import { Copy, Check } from "lucide-react";
 
 function renderInline(text: string, keyPrefix: string) {
   const parts = text
@@ -29,7 +28,7 @@ function renderInline(text: string, keyPrefix: string) {
       return <strong key={key} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
     }
     if (part.startsWith("`") && part.endsWith("`")) {
-      return <code key={key} className="rounded-[4px] border border-white/10 bg-black/40 px-1.5 py-0.5 font-mono text-[11px] text-red-300 break-all">{part.slice(1, -1)}</code>;
+      return <code key={key} className="rounded-[4px] border border-white/10 bg-black/40 px-1.5 py-0.5 font-mono text-[13px] text-red-300 break-all">{part.slice(1, -1)}</code>;
     }
     if (part.startsWith("*") && part.endsWith("*") && part.length > 1) {
       return <em key={key} className="italic text-zinc-300">{part.slice(1, -1)}</em>;
@@ -85,10 +84,9 @@ function renderFormatted(text: string) {
       blocks.push(
         <div key={`code-${index}`} className="overflow-hidden rounded-[8px] border border-white/10 bg-[#090a0d] shadow-[0_8px_20px_rgba(0,0,0,0.2)]">
           <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.035] px-3 py-1.5">
-            <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-zinc-500">{language}</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-racing-red shadow-[0_0_7px_rgba(214,46,55,0.8)]" />
+            <span className="font-mono text-[12px] text-zinc-400">{language}</span>
           </div>
-          <pre className="max-w-full overflow-x-auto px-3.5 py-3 text-[11px] leading-5 text-zinc-200 custom-scrollbar">
+          <pre className="max-w-full overflow-x-auto zero-scroll px-3.5 py-3 text-[13px] leading-6 text-zinc-200">
             <code className="font-mono whitespace-pre">{codeLines.join("\n")}</code>
           </pre>
         </div>
@@ -100,7 +98,7 @@ function renderFormatted(text: string) {
     if (heading) {
       const level = heading[1].length;
       blocks.push(
-        <div key={`heading-${index}`} className={`${level <= 2 ? "text-[14px]" : "text-[13px]"} font-semibold leading-snug text-white`}>
+        <div key={`heading-${index}`} className={`${level <= 2 ? "text-[17px]" : "text-[15px]"} font-bold leading-snug text-white`}>
           {renderInline(heading[2], `heading-${index}`)}
         </div>
       );
@@ -121,7 +119,7 @@ function renderFormatted(text: string) {
         index += 1;
       }
       blocks.push(
-        <blockquote key={`quote-${index}`} className="rounded-r-[7px] border-l-2 border-racing-red bg-red-500/[0.055] px-3 py-2 text-[12px] leading-5 text-zinc-300">
+        <blockquote key={`quote-${index}`} className="border-l-2 border-racing-red pl-3 text-[15px] leading-relaxed text-zinc-300">
           {renderInline(quoteLines.join(" "), `quote-${index}`)}
         </blockquote>
       );
@@ -137,8 +135,8 @@ function renderFormatted(text: string) {
       blocks.push(
         <ul key={`list-${index}`} className="space-y-2">
           {items.map((item, itemIndex) => (
-            <li key={itemIndex} className="flex gap-2.5 rounded-r-[6px] border-l border-red-500/55 bg-white/[0.025] px-2.5 py-2 text-[13px] leading-[1.55] text-zinc-200">
-              <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-racing-red shadow-[0_0_6px_rgba(214,46,55,0.65)]" />
+            <li key={itemIndex} className="flex gap-2.5 text-[15px] leading-relaxed text-zinc-100">
+              <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rotate-45 bg-racing-red" />
               <span className="min-w-0 break-words">{renderInline(item, `list-${index}-${itemIndex}`)}</span>
             </li>
           ))}
@@ -156,8 +154,8 @@ function renderFormatted(text: string) {
       blocks.push(
         <ol key={`ordered-${index}`} className="space-y-1.5">
           {items.map((item, itemIndex) => (
-            <li key={itemIndex} className="grid grid-cols-[18px_1fr] gap-2 text-[13px] leading-5 text-zinc-200">
-              <span className="font-mono text-[10px] text-red-400">{String(itemIndex + 1).padStart(2, "0")}</span>
+            <li key={itemIndex} className="grid grid-cols-[20px_1fr] gap-2 text-[15px] leading-relaxed text-zinc-100">
+              <span className="font-bold text-red-400">{itemIndex + 1}.</span>
               <span className="min-w-0 break-words">{renderInline(item, `ordered-${index}-${itemIndex}`)}</span>
             </li>
           ))}
@@ -173,7 +171,7 @@ function renderFormatted(text: string) {
       index += 1;
     }
     blocks.push(
-      <p key={`paragraph-${index}`} className="break-words text-[13px] leading-[1.65] text-zinc-200">
+      <p key={`paragraph-${index}`} className="break-words text-[15px] leading-relaxed text-zinc-100">
         {renderInline(paragraph.join(" "), `paragraph-${index}`)}
       </p>
     );
@@ -219,13 +217,14 @@ function useSmoothText(target: string) {
 export default function MessageBubble({
   message,
   isLast,
+  canCopy = true,
 }: {
   message: UIMessage;
   isLast?: boolean;
+  canCopy?: boolean;
 }) {
   const isUser = message.role === "user";
   const [copied, setCopied] = useState(false);
-  const [timeString] = useState(() => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
 
   const fullText = message.parts
     .filter((p) => p.type === "text")
@@ -241,71 +240,36 @@ export default function MessageBubble({
     });
   };
 
-  return (
-    <div className={`flex w-full items-start gap-2.5 group ${isUser ? "justify-end" : "justify-start"}`}>
-      {/* Bot Spider Avatar */}
-      {!isUser && (
-        <div className="relative w-8 h-8 rounded-full shrink-0 flex items-center justify-center border border-racing-red/80 bg-[#0b0c10] shadow-[0_0_14px_rgba(214,46,55,0.32)] overflow-hidden mt-0.5">
-          <Image src="/mask-circle.png" alt="Zero" fill sizes="32px" className="object-cover" />
-        </div>
-      )}
-
-      <div className="relative min-w-0 max-w-[86%] sm:max-w-[84%]">
-        {/* Message bubble */}
-        <div
-          className={`relative px-3.5 py-3 text-[13px] sm:text-[13px] rounded-[12px] leading-relaxed ${
-            isUser
-              ? "bg-gradient-to-br from-red-600 via-red-700 to-red-900 text-white rounded-tr-[4px] shadow-[0_8px_24px_rgba(214,46,55,0.2)] border border-red-400/35"
-              : "bg-[#14161b]/95 text-zinc-200 border border-white/10 rounded-tl-[4px] shadow-[0_10px_28px_rgba(0,0,0,0.24)] space-y-1 before:content-[''] before:absolute before:left-3 before:top-0 before:h-px before:w-12 before:bg-gradient-to-r before:from-racing-red before:to-transparent"
-          }`}
-        >
-          {isUser ? (
-            <span className="font-medium text-white">{fullText}</span>
-          ) : (
-            <div>{renderFormatted(displayedText)}</div>
-          )}
-
-          {/* User timestamp and double checkmarks */}
-          {isUser && (
-            <div className="flex items-center justify-end gap-1 mt-1 text-[10px] text-red-200/80 font-sans">
-              <span suppressHydrationWarning>{timeString}</span>
-              <CheckCheck size={13} className="text-red-300" />
-            </div>
-          )}
-
-          {/* Blinking cursor on last bot message while streaming */}
-          {!isUser && isLast && (
-            <motion.span
-              className="inline-block w-[6px] h-[13px] bg-racing-red ml-1 align-middle rounded-[1px]"
-              animate={{ opacity: [1, 1, 0, 0] }}
-              transition={{ duration: 0.8, repeat: Infinity, times: [0, 0.5, 0.5, 1] }}
-            />
-          )}
-
-          {/* Bot Action Bar (Copy Button) */}
-          {!isUser && (
-            <div className="flex items-center justify-end mt-2 pt-1.5 border-t border-white/5">
-              <button
-                onClick={handleCopy}
-                title="Copy message"
-                className="flex items-center gap-1.5 text-[10px] text-zinc-500 hover:text-zinc-300 transition-colors"
-              >
-                {copied ? (
-                  <>
-                    <Check size={11} className="text-emerald-400" />
-                    <span className="text-emerald-400">Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy size={11} />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
-            </div>
-          )}
-        </div>
+  if (isUser) {
+    return (
+      <div className="flex justify-end">
+        <p className="max-w-[86%] whitespace-pre-wrap break-words rounded-[16px_16px_4px_16px] bg-racing-red px-4 py-[11px] text-[15px] font-bold leading-relaxed text-white">{fullText}</p>
       </div>
+    );
+  }
+
+  return (
+    <div className="group flex flex-col items-start">
+      <div className="min-w-0 max-w-[92%] rounded-[4px_16px_16px_16px] bg-[#24262e] px-[15px] py-3 font-medium">
+        {renderFormatted(displayedText)}
+        {isLast && (
+          <motion.span
+            className="ml-1 inline-block h-[15px] w-[6px] rounded-[1px] bg-racing-red align-middle"
+            animate={{ opacity: [1, 1, 0, 0] }}
+            transition={{ duration: 0.8, repeat: Infinity, times: [0, 0.5, 0.5, 1] }}
+          />
+        )}
+      </div>
+      {canCopy && !isLast && (
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="zero-copy mt-1 flex items-center gap-1.5 rounded-full px-2 py-1 text-[12px] font-semibold text-zinc-400 hover:text-white"
+        >
+          {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+          {copied ? "Copied" : "Copy"}
+        </button>
+      )}
     </div>
   );
 }
