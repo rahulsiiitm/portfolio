@@ -164,6 +164,87 @@
     }
   },
   {
+    "slug": "drone-follower",
+    "year": "2026",
+    "category": "Robotics / Edge AI",
+    "title": "Drone Follower",
+    "tagline": "Onboard vision for a follower drone: it finds another drone, locks on by itself and holds the lock, live on a Jetson.",
+    "role": "Computer Vision & Edge AI Engineer",
+    "stack": [
+      "YOLO26s",
+      "TensorRT",
+      "OpenCV",
+      "Python",
+      "FastAPI",
+      "Jetson Orin Nano"
+    ],
+    "stats": [
+      {
+        "label": "Drones Found",
+        "value": "90.1%"
+      },
+      {
+        "label": "Full App",
+        "value": "29 FPS"
+      },
+      {
+        "label": "Lock Update",
+        "value": "10 ms"
+      },
+      {
+        "label": "Runtime",
+        "value": "Orin Nano"
+      }
+    ],
+    "context": "To follow another drone, a drone first has to find it: often a few pixels wide, against forest, hills or sky, and easy to confuse with a bird. A tracker alone slowly drifts onto the background, and a detector alone has no memory of which drone it was watching.",
+    "solution": "Paired a trained YOLO26s detector with a tracker. The detector searches the whole picture, a candidate has to earn the lock over several looks, and the detector keeps correcting the lock many times a second so it does not drift onto a tree. Two TensorRT engines run on a Jetson Orin Nano Super, and the whole app handles a 4K clip at 29 pictures per second with a live HUD in the browser. On 3,321 test pictures it finds 90.1% of drones and mistakes 0.2% of birds for one. So far it has been tested on recorded video, and following runs in simulation only: it has not flown yet.",
+    "codeSnippet": "# app/search.py - a candidate has to earn the lock\ndef _judge(self, k):\n    c = self.c\n    if k.confirmed:\n        if k.score < c[\"keep\"]:\n            k.confirmed, k.why = False, \"\"\n    elif k.seen >= c[\"min_looks\"] and self.t - k.t_first >= c[\"min_s\"] - 1e-6:\n        if k.score >= c[\"clear\"]:\n            k.confirmed, k.why = True, \"clear\"\n        elif k.score >= c[\"weak\"] and k.moving:\n            k.confirmed, k.why = True, \"moves\"",
+    "video": "/videos/drone-follower.mp4",
+    "links": {
+      "github": "https://github.com/rahulsiiitm/drone-follower",
+      "demo": null
+    }
+  },
+  {
+    "slug": "scout-engine",
+    "year": "2026",
+    "category": "Automation / Data",
+    "title": "Scout Engine",
+    "tagline": "A self-updating table of AI, software and robotics jobs and internships, run free on GitHub Actions.",
+    "role": "Automation & Data Engineer",
+    "stack": [
+      "Python",
+      "GitHub Actions",
+      "HTTPX",
+      "Playwright"
+    ],
+    "stats": [
+      {
+        "label": "Job Boards",
+        "value": "~150"
+      },
+      {
+        "label": "Updates",
+        "value": "Daily"
+      },
+      {
+        "label": "Servers",
+        "value": "0"
+      },
+      {
+        "label": "Closed After",
+        "value": "2 Misses"
+      }
+    ],
+    "context": "Early-career roles are spread across hundreds of company job boards, most listings do not fit a new graduate, and job lists go stale as soon as postings close.",
+    "solution": "Built a daily pipeline that reads about 150 public company boards, plus a career-page crawler that obeys robots.txt. It normalises and deduplicates the postings, drops roles that do not fit, tags visa, language, level and pay from the posting text, and commits the result back to the repository, so there is no server or database to run. A failed source never counts as proof that its jobs closed: a posting is only marked closed after two successful scans miss it.",
+    "codeSnippet": "# runner.py - only successful scans count as evidence\nif not key or key not in successful_keys:\n    continue\nif item.id in seen_by_key.get(key, set()):\n    item.missing_successful_scans = 0\n    item.source_status = \"open\"\n    continue\nitem.missing_successful_scans = min(miss_limit, item.missing_successful_scans + 1)\nitem.source_status = \"possibly_closed\" if item.missing_successful_scans < miss_limit else \"closed\"",
+    "links": {
+      "github": "https://github.com/rahulsiiitm/scout-engine",
+      "demo": null
+    }
+  },
+  {
     "slug": "tokenizer-pipeline",
     "year": "2026",
     "category": "AI / NLP",
@@ -281,6 +362,45 @@
     }
   },
   {
+    "slug": "ocr-portal",
+    "year": "2026",
+    "category": "Web Systems",
+    "title": "OCR Portal",
+    "tagline": "A minimalist multi-language OCR web portal with direct DOCX export.",
+    "role": "Full Stack Developer",
+    "stack": [
+      "Next.js",
+      "Flask",
+      "Python",
+      "Tesseract"
+    ],
+    "stats": [
+      {
+        "label": "Engine",
+        "value": "Tesseract"
+      },
+      {
+        "label": "Languages",
+        "value": "Multi"
+      },
+      {
+        "label": "Export",
+        "value": "DOCX"
+      },
+      {
+        "label": "UI",
+        "value": "Minimal"
+      }
+    ],
+    "context": "Extracting text from images in multiple languages often requires heavy desktop software or paid web services.",
+    "solution": "Built a clean, responsive web application using Next.js and Flask. Integrated Tesseract OCR to support English, Hindi, Sanskrit, and more, allowing users to drag-and-drop images and export the extracted text directly as formatted DOCX files.",
+    "codeSnippet": "# Flask Tesseract Integration\n@app.route('/upload', methods=['POST'])\ndef upload_image():\n    file = request.files['image']\n    img = Image.open(file)\n    text = pytesseract.image_to_string(img, lang='eng+hin')\n    return jsonify({'text': text})",
+    "links": {
+      "github": "https://github.com/rahulsiiitm/ocr-portal",
+      "demo": "https://ocr-portal.vercel.app/"
+    }
+  },
+  {
     "slug": "agrihive",
     "year": "2025",
     "category": "AI / Mobile",
@@ -357,8 +477,46 @@
     "links": null
   },
   {
+    "slug": "pdf-extractor",
+    "year": "2025",
+    "category": "Automation",
+    "title": "PDF Table Parser",
+    "tagline": "Automated extraction of unstructured PDF tables into structured datasets.",
+    "role": "Automation Engineer",
+    "stack": [
+      "Python",
+      "Pandas",
+      "PyPDF2"
+    ],
+    "stats": [
+      {
+        "label": "Input",
+        "value": "PDF"
+      },
+      {
+        "label": "Output",
+        "value": "Excel"
+      },
+      {
+        "label": "Efficiency",
+        "value": "90%"
+      },
+      {
+        "label": "Speed",
+        "value": "Fast"
+      }
+    ],
+    "context": "Manual data entry from PDF financial reports is time-consuming and error-prone, requiring a programmatic extraction method.",
+    "solution": "Developed a Python utility using Pandas and PyPDF2 to identify and parse table structures from unstructured PDFs, exporting high-fidelity data into formatted Excel sheets automatically.",
+    "codeSnippet": "# PDF to Dataframe Extraction\nimport pandas as pd\ndef parse_pdf_table(file_path):\n    tables = camelot.read_pdf(file_path)\n    df = tables[0].df\n    df.to_excel('output.xlsx', index=False)",
+    "links": {
+      "github": "https://github.com/rahulsiiitm/Internship_task",
+      "demo": null
+    }
+  },
+  {
     "slug": "walmart-bot",
-    "year": "2024",
+    "year": "2025",
     "category": "AI / Search",
     "title": "Walmart AI Bot",
     "tagline": "Semantic product search chatbot using LangChain and Gemini API.",
@@ -391,85 +549,8 @@
     "solution": "Created a semantic search chatbot utilizing LangChain for document retrieval. Leveraged Gemini API for natural language understanding and Flask to manage the API gateway for real-time customer queries.",
     "codeSnippet": "# LangChain Semantic Retrieval\nretriever = vector_db.as_retriever(search_type='similarity')\nqa_chain = RetrievalQA.from_chain_type(\n    llm=gemini_model, \n    retriever=retriever\n)\n# 0.5s Semantic Lookup",
     "links": {
-      "github": "https://github.com/rahulsiiitm",
+      "github": "https://github.com/rahulsiiitm/Chatbot",
       "demo": null
-    }
-  },
-  {
-    "slug": "pdf-extractor",
-    "year": "2024",
-    "category": "Automation",
-    "title": "PDF Table Parser",
-    "tagline": "Automated extraction of unstructured PDF tables into structured datasets.",
-    "role": "Automation Engineer",
-    "stack": [
-      "Python",
-      "Pandas",
-      "PyPDF2"
-    ],
-    "stats": [
-      {
-        "label": "Input",
-        "value": "PDF"
-      },
-      {
-        "label": "Output",
-        "value": "Excel"
-      },
-      {
-        "label": "Efficiency",
-        "value": "90%"
-      },
-      {
-        "label": "Speed",
-        "value": "Fast"
-      }
-    ],
-    "context": "Manual data entry from PDF financial reports is time-consuming and error-prone, requiring a programmatic extraction method.",
-    "solution": "Developed a Python utility using Pandas and PyPDF2 to identify and parse table structures from unstructured PDFs, exporting high-fidelity data into formatted Excel sheets automatically.",
-    "codeSnippet": "# PDF to Dataframe Extraction\nimport pandas as pd\ndef parse_pdf_table(file_path):\n    tables = camelot.read_pdf(file_path)\n    df = tables[0].df\n    df.to_excel('output.xlsx', index=False)",
-    "links": {
-      "github": "https://github.com/rahulsiiitm",
-      "demo": null
-    }
-  },
-  {
-    "slug": "ocr-portal",
-    "year": "2024",
-    "category": "Web Systems",
-    "title": "OCR Portal",
-    "tagline": "A minimalist multi-language OCR web portal with direct DOCX export.",
-    "role": "Full Stack Developer",
-    "stack": [
-      "Next.js",
-      "Flask",
-      "Python",
-      "Tesseract"
-    ],
-    "stats": [
-      {
-        "label": "Engine",
-        "value": "Tesseract"
-      },
-      {
-        "label": "Languages",
-        "value": "Multi"
-      },
-      {
-        "label": "Export",
-        "value": "DOCX"
-      },
-      {
-        "label": "UI",
-        "value": "Minimal"
-      }
-    ],
-    "context": "Extracting text from images in multiple languages often requires heavy desktop software or paid web services.",
-    "solution": "Built a clean, responsive web application using Next.js and Flask. Integrated Tesseract OCR to support English, Hindi, Sanskrit, and more, allowing users to drag-and-drop images and export the extracted text directly as formatted DOCX files.",
-    "codeSnippet": "# Flask Tesseract Integration\n@app.route('/upload', methods=['POST'])\ndef upload_image():\n    file = request.files['image']\n    img = Image.open(file)\n    text = pytesseract.image_to_string(img, lang='eng+hin')\n    return jsonify({'text': text})",
-    "links": {
-      "github": "https://github.com/rahulsiiitm/ocr-portal",
-      "demo": "https://ocr-portal.vercel.app/"
     }
   }
 ]
