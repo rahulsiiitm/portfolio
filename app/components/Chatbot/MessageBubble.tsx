@@ -86,7 +86,7 @@ function renderFormatted(text: string) {
         <div key={`code-${index}`} className="overflow-hidden rounded-[8px] border border-white/10 bg-[#090a0d] shadow-[0_8px_20px_rgba(0,0,0,0.2)]">
           <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.035] px-3 py-1.5">
             <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-zinc-500">{language}</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-racing-red shadow-[0_0_7px_rgba(239,43,37,0.8)]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-racing-red shadow-[0_0_7px_rgba(214,46,55,0.8)]" />
           </div>
           <pre className="max-w-full overflow-x-auto px-3.5 py-3 text-[11px] leading-5 text-zinc-200 custom-scrollbar">
             <code className="font-mono whitespace-pre">{codeLines.join("\n")}</code>
@@ -138,7 +138,7 @@ function renderFormatted(text: string) {
         <ul key={`list-${index}`} className="space-y-2">
           {items.map((item, itemIndex) => (
             <li key={itemIndex} className="flex gap-2.5 rounded-r-[6px] border-l border-red-500/55 bg-white/[0.025] px-2.5 py-2 text-[13px] leading-[1.55] text-zinc-200">
-              <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-racing-red shadow-[0_0_6px_rgba(239,43,37,0.65)]" />
+              <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-racing-red shadow-[0_0_6px_rgba(214,46,55,0.65)]" />
               <span className="min-w-0 break-words">{renderInline(item, `list-${index}-${itemIndex}`)}</span>
             </li>
           ))}
@@ -245,7 +245,7 @@ export default function MessageBubble({
     <div className={`flex w-full items-start gap-2.5 group ${isUser ? "justify-end" : "justify-start"}`}>
       {/* Bot Spider Avatar */}
       {!isUser && (
-        <div className="relative w-8 h-8 rounded-full shrink-0 flex items-center justify-center border border-racing-red/80 bg-[#0b0c10] shadow-[0_0_14px_rgba(220,38,38,0.32)] overflow-hidden mt-0.5">
+        <div className="relative w-8 h-8 rounded-full shrink-0 flex items-center justify-center border border-racing-red/80 bg-[#0b0c10] shadow-[0_0_14px_rgba(214,46,55,0.32)] overflow-hidden mt-0.5">
           <Image src="/mask-circle.png" alt="Zero" fill sizes="32px" className="object-cover" />
         </div>
       )}
@@ -255,7 +255,7 @@ export default function MessageBubble({
         <div
           className={`relative px-3.5 py-3 text-[13px] sm:text-[13px] rounded-[12px] leading-relaxed ${
             isUser
-              ? "bg-gradient-to-br from-[#d82b31] via-[#b91f28] to-[#74101a] text-white rounded-tr-[4px] shadow-[0_8px_24px_rgba(185,28,28,0.2)] border border-red-400/35"
+              ? "bg-gradient-to-br from-red-600 via-red-700 to-red-900 text-white rounded-tr-[4px] shadow-[0_8px_24px_rgba(214,46,55,0.2)] border border-red-400/35"
               : "bg-[#14161b]/95 text-zinc-200 border border-white/10 rounded-tl-[4px] shadow-[0_10px_28px_rgba(0,0,0,0.24)] space-y-1 before:content-[''] before:absolute before:left-3 before:top-0 before:h-px before:w-12 before:bg-gradient-to-r before:from-racing-red before:to-transparent"
           }`}
         >

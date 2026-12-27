@@ -141,7 +141,7 @@ function SpideyThinker() {
             key={wave}
             d={`M${18 + wave * 10} ${43 - wave * 4} Q58 ${-4 + wave * 12} ${98 - wave * 10} ${43 - wave * 4}`}
             fill="none"
-            stroke={wave === 0 ? "#ef2b25" : "rgba(255,255,255,0.72)"}
+            stroke={wave === 0 ? "#d62e37" : "rgba(255,255,255,0.72)"}
             strokeWidth={wave === 0 ? 2.2 : 1.2}
             strokeLinecap="round"
             initial={{ pathLength: 0, opacity: 0 }}
@@ -150,7 +150,7 @@ function SpideyThinker() {
           />
         ))}
 
-        <motion.g animate={{ opacity: [0.18, 1, 0.18] }} transition={{ duration: 0.82, repeat: Infinity, ease: "easeInOut" }} stroke="#ef2b25" strokeWidth="1.8" strokeLinecap="round">
+        <motion.g animate={{ opacity: [0.18, 1, 0.18] }} transition={{ duration: 0.82, repeat: Infinity, ease: "easeInOut" }} stroke="#d62e37" strokeWidth="1.8" strokeLinecap="round">
           <path d="m17 52-8-4m8 15-10 2m92-13 8-4m-8 15 10 2" />
         </motion.g>
 
@@ -159,7 +159,7 @@ function SpideyThinker() {
           cy="58"
           r="29"
           fill="rgba(9,10,13,0.86)"
-          stroke="rgba(239,43,37,0.55)"
+          stroke="rgba(214,46,55,0.55)"
           strokeWidth="1.2"
           strokeDasharray="3 6"
           animate={{ rotate: 360, scale: [0.96, 1.05, 0.96] }}
@@ -178,7 +178,7 @@ function SpideyThinker() {
           <circle cx="58" cy="58" r="23.5" fill="none" stroke="rgba(255,255,255,0.34)" strokeWidth="0.8" />
         </motion.g>
 
-        <motion.path d="M28 72h10m40 0h10" stroke="#ef2b25" strokeWidth="1.4" strokeLinecap="round" animate={{ opacity: [0.2, 0.9, 0.2] }} transition={{ duration: 0.9, repeat: Infinity }} />
+        <motion.path d="M28 72h10m40 0h10" stroke="#d62e37" strokeWidth="1.4" strokeLinecap="round" animate={{ opacity: [0.2, 0.9, 0.2] }} transition={{ duration: 0.9, repeat: Infinity }} />
       </svg>
     </motion.div>
   );
@@ -465,13 +465,13 @@ export default function ChatWindow({
       transition={{ duration: 0.2, ease: "easeOut" }}
       aria-hidden={!isOpen}
       style={{ height: viewportHeight ? `${viewportHeight}px` : undefined }}
-      className={`chat-hud-shell fixed inset-0 sm:inset-auto sm:bottom-24 sm:right-6 w-full sm:w-[430px] h-[100dvh] sm:h-[580px] max-h-[100dvh] sm:max-h-[calc(100dvh-120px)] bg-[#08090c] sm:border sm:border-red-500/55 sm:rounded-[15px] flex flex-col overflow-hidden z-[100] origin-bottom sm:origin-center sm:shadow-[0_22px_70px_rgba(0,0,0,0.62),0_0_32px_rgba(221,32,39,0.18)] ${isOpen ? "pointer-events-auto" : "pointer-events-none"} ${outfit.className} ${outfit.variable} ${jbMono.variable}`}
+      className={`chat-hud-shell fixed inset-0 sm:inset-auto sm:bottom-24 sm:right-6 w-full sm:w-[430px] h-[100dvh] sm:h-[580px] max-h-[100dvh] sm:max-h-[calc(100dvh-120px)] bg-[#08090c] sm:border sm:border-red-500/55 sm:rounded-[15px] flex flex-col overflow-hidden z-[100] origin-bottom sm:origin-center sm:shadow-[0_22px_70px_rgba(0,0,0,0.62),0_0_32px_rgba(214,46,55,0.18)] ${isOpen ? "pointer-events-auto" : "pointer-events-none"} ${outfit.className} ${outfit.variable} ${jbMono.variable}`}
     >
       <div className="relative bg-[#f4f4f4] px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] sm:pt-3 flex items-center justify-between border-b border-red-500/25 shrink-0 overflow-hidden">
         <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-racing-red to-transparent" />
         <div className="absolute right-[-34px] top-0 h-full w-28 -skew-x-[20deg] bg-gradient-to-l from-red-700/90 to-racing-red/15" />
         <div className="flex items-center gap-3">
-          <div className="relative w-10 h-10 rounded-full flex items-center justify-center border border-red-500/70 overflow-hidden bg-[#090a0d] shrink-0 shadow-[0_0_16px_rgba(239,43,37,0.24)]">
+          <div className="relative w-10 h-10 rounded-full flex items-center justify-center border border-red-500/70 overflow-hidden bg-[#090a0d] shrink-0 shadow-[0_0_16px_rgba(214,46,55,0.24)]">
             <Image src="/mask-circle.png" alt="Zero" width={36} height={36} className="h-full w-full object-cover" />
           </div>
           <div>
@@ -588,7 +588,7 @@ export default function ChatWindow({
             }}
             placeholder="Ask about Rahul..."
             rows={1}
-            className="flex-1 bg-[#111319] text-white border border-white/10 rounded-[8px] px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:border-racing-red/70 focus:shadow-[0_0_0_1px_rgba(239,43,37,0.16)] transition-all placeholder:text-zinc-600 resize-none leading-relaxed overflow-hidden shadow-inner"
+            className="flex-1 bg-[#111319] text-white border border-white/10 rounded-[8px] px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:border-racing-red/70 focus:shadow-[0_0_0_1px_rgba(214,46,55,0.16)] transition-all placeholder:text-zinc-600 resize-none leading-relaxed overflow-hidden shadow-inner"
             style={{ minHeight: "40px", maxHeight: "120px" }}
           />
 
@@ -598,7 +598,7 @@ export default function ChatWindow({
             disabled={!input.trim() || isTyping || historyLoading || !sessionId || !sessionToken}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="chat-send-cut shrink-0 w-10 h-10 flex items-center justify-center rounded-[7px] bg-gradient-to-br from-[#f23a35] via-[#cc2028] to-[#7f101c] text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_0_18px_rgba(220,38,38,0.38)] border border-red-400/40"
+            className="chat-send-cut shrink-0 w-10 h-10 flex items-center justify-center rounded-[7px] bg-gradient-to-br from-red-600 via-red-700 to-red-900 text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_0_18px_rgba(214,46,55,0.38)] border border-red-400/40"
           >
             <SendHorizontal size={17} />
           </motion.button>

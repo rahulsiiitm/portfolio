@@ -266,7 +266,7 @@ export default function Projects() {
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-2/3 md:w-1/2 max-w-md h-1.5 md:h-2 bg-zinc-800/60 z-20 border border-white/10 rounded-full overflow-hidden">
         <div
           ref={progressBarRef}
-          className="h-full bg-red-600 w-0 rounded-full shadow-[0_0_8px_rgba(255,0,0,0.5)]"
+          className="h-full bg-red-600 w-0 rounded-full shadow-[0_0_8px_rgba(214,46,55,0.5)]"
           style={{ willChange: "width" }}
         />
       </div>

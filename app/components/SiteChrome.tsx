@@ -2,9 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import SmoothScrolling from "./SmoothScrolling";
 import Navbar from "./Navbar";
+import SiteLoader from "./SiteLoader";
 import { SoundProvider } from "./SoundProvider";
 
 const ChatWidget = dynamic(() => import("./Chatbot/ChatWidget"), { ssr: false });
@@ -14,6 +15,9 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   const isControlRoom = pathname.startsWith("/zero-control");
   const isHome = pathname === "/";
   const [showChat, setShowChat] = useState(false);
+  // Only when the visit starts on the home page; this layout stays mounted, so later navigation never replays it.
+  const [booting, setBooting] = useState(isHome);
+  const finishBoot = useCallback(() => setBooting(false), []);
 
   useEffect(() => {
     const reveal = () => setShowChat(true);
@@ -37,6 +41,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
 
   return (
     <SoundProvider>
+      {booting && <SiteLoader onComplete={finishBoot} />}
       {isHome ? <SmoothScrolling>{content}</SmoothScrolling> : content}
       {showChat && <ChatWidget />}
     </SoundProvider>

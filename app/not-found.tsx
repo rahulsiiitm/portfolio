@@ -83,7 +83,7 @@ export default function NotFound() {
         ctx.drawImage(canvas, 0, barY, width, barH, shift, barY, width, barH);
 
         if (Math.random() > 0.6) {
-          ctx.fillStyle = `rgba(255,0,0,${Math.random() * 0.15})`;
+          ctx.fillStyle = `rgba(214,46,55,${Math.random() * 0.15})`;
           ctx.fillRect(0, barY, width, barH);
         }
       }
@@ -151,7 +151,7 @@ export default function NotFound() {
           <h1
             className="text-[28vw] md:text-[22rem] font-black italic leading-none tracking-tighter text-white/90"
             style={{
-              textShadow: "3px 0 #ff0000, -3px 0 rgba(0,255,255,0.4)",
+              textShadow: "3px 0 #d62e37, -3px 0 rgba(0,255,255,0.4)",
               filter: "blur(0.4px)",
             }}
           >

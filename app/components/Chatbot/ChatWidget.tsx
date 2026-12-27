@@ -84,7 +84,7 @@ export default function ChatWidget() {
           )}
 
           <button
-            className="w-[60px] h-[60px] sm:w-16 sm:h-16 rounded-full bg-black border border-racing-red shadow-[0_10px_28px_rgba(0,0,0,0.35),0_0_14px_rgba(255,0,0,0.35)] flex items-center justify-center relative group z-10 overflow-hidden transition-[transform,box-shadow] duration-200 hover:scale-[1.04] hover:shadow-[0_0_20px_rgba(255,0,0,0.55)] active:scale-95"
+            className="w-[60px] h-[60px] sm:w-16 sm:h-16 rounded-full bg-black border border-racing-red shadow-[0_10px_28px_rgba(0,0,0,0.35),0_0_14px_rgba(214,46,55,0.35)] flex items-center justify-center relative group z-10 overflow-hidden transition-[transform,box-shadow] duration-200 hover:scale-[1.04] hover:shadow-[0_0_20px_rgba(214,46,55,0.55)] active:scale-95"
             onClick={toggle}
             aria-label={isOpen ? "Close chat" : "Open chat"}
             aria-expanded={isOpen}

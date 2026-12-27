@@ -73,7 +73,7 @@ export default function RacingStack() {
       <div className="relative z-10 max-w-6xl mx-auto w-full mb-6 sm:mb-7 md:mb-8 flex items-end justify-between border-b-2 border-zinc-800 pb-3 md:pb-4">
         <div>
           <div className="flex items-center gap-1.5 md:gap-2 mb-1.5 md:mb-2">
-            <span className="w-2 h-2 md:w-3 md:h-3 bg-red-600 rounded-full animate-pulse shadow-[0_0_10px_red]"></span>
+            <span className="w-2 h-2 md:w-3 md:h-3 bg-red-600 rounded-full animate-pulse shadow-[0_0_10px_#d62e37]"></span>
             <span className="text-red-600 font-mono text-[10px] md:text-xs font-bold tracking-widest">SYSTEM_ARMED</span>
           </div>
           <h2 className="text-3xl sm:text-5xl md:text-7xl font-black italic tracking-tighter text-white">
@@ -107,7 +107,7 @@ export default function RacingStack() {
               {/* Caution Stripes (Only on active) */}
               {isActive && (
                 <div className="absolute top-0 right-0 w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 opacity-10 pointer-events-none"
-                  style={{ backgroundImage: "repeating-linear-gradient(45deg, #ef4444 0, #ef4444 10px, transparent 10px, transparent 20px)" }}
+                  style={{ backgroundImage: "repeating-linear-gradient(45deg, #d62e37 0, #d62e37 10px, transparent 10px, transparent 20px)" }}
                 />
               )}
 
@@ -117,7 +117,7 @@ export default function RacingStack() {
                 {/* Top Row: Icon & Main Title - MOBILE OPTIMIZED */}
                 <div className="flex justify-between items-start">
                   <div className="flex items-center gap-2 md:gap-3">
-                    <div className="p-2 md:p-3 bg-red-600 text-black rounded font-bold shadow-[0_0_15px_rgba(220,38,38,0.5)]">
+                    <div className="p-2 md:p-3 bg-red-600 text-black rounded font-bold shadow-[0_0_15px_rgba(214,46,55,0.5)]">
                       {group.icon}
                     </div>
                     <div>
